@@ -1,11 +1,13 @@
-x*~
+*~
 \#*\#
 *.elc
 *.eld
 .\#*
 .bak
 xhistory
+
 custom.el
+README.el
 
 auto-save-list/
 /games/
