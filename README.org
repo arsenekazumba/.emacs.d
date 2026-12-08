@@ -187,9 +187,18 @@ Corfu completion frontend with cape completion backends. Corfu uses Emacs's nati
 
 ** LSP
 
-Install the corresponding language servers separately: =jdtls=, a Python
-server such as =pyright-langserver=, =gopls=, the R =languageserver=
-package, =yaml-language-server=, and =typescript-language-server=.
+Install the corresponding language servers separately: =jdtls=,
+=pyright-langserver=, =gopls=, the R =languageserver=
+, =yaml-language-server=, and =typescript-language-server=.
+
+Eglot is Emacs's built-in LSP client. It runs a language server for each
+project and language, and feeds its results into standard Emacs tools:
+completion (shown by Corfu), errors (Flymake), documentation (ElDoc) and
+navigation (=M-.= definition, =M-?= references). It starts when a
+file opens in any ~prog-mode~ (except Emacs Lisp and Lisp data) or YAML
+mode; a language with no server installed just shows a warning.
+=M-x eglot-rename= and =M-x eglot-code-actions= refactor.
+For more an eglot, check out the official emacs manual.
 
 #+begin_src emacs-lisp
   (use-package ansible
@@ -202,20 +211,11 @@ package, =yaml-language-server=, and =typescript-language-server=.
 
   (use-package eglot
     :ensure nil
-    :hook ((java-mode . eglot-ensure)
-           (java-ts-mode . eglot-ensure)
-           (python-mode . eglot-ensure)
-           (python-ts-mode . eglot-ensure)
-           (go-mode . eglot-ensure)
-           (go-ts-mode . eglot-ensure)
-           (ess-r-mode . eglot-ensure)
-           (yaml-mode . eglot-ensure)
-           (yaml-ts-mode . eglot-ensure)
-           (js-mode . eglot-ensure)
-           (js-ts-mode . eglot-ensure)
-           (typescript-mode . eglot-ensure)
-           (typescript-ts-mode . eglot-ensure)
-           (tsx-ts-mode . eglot-ensure)))
+    :preface
+    (defun my/eglot-ensure ()
+      (unless (derived-mode-p 'emacs-lisp-mode 'lisp-data-mode)
+        (eglot-ensure)))
+    :hook (((prog-mode yaml-mode yaml-ts-mode) . my/eglot-ensure)))
 #+end_src
 
 ** AI
@@ -234,12 +234,4 @@ package, =yaml-language-server=, and =typescript-language-server=.
              (headers . ()))))
     :bind
     (("C-c c" . agent-shell)))
-#+end_src
-
-Add inline-completions, make sure to use copilot-login:
-#+begin_src emacs-lisp 
-  (use-package copilot
-    :ensure t
-    :init
-    (add-hook 'prog-mode-hook 'copilot-mode))
 #+end_src
