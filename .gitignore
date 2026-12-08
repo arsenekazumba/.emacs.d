@@ -1,0 +1,25 @@
+x*~
+\#*\#
+*.elc
+*.eld
+.\#*
+.bak
+xhistory
+custom.el
+
+auto-save-list/
+/games/
+/elpa/
+/eshell/
+/eln-cache/
+/backups/
+/url/
+/transient/
+/eglot*/
+/share/
+/elpaca/
+/tree-sitter
+
+# AI
+/agent/
+/.agent-shell/
