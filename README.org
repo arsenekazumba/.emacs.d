@@ -3,8 +3,6 @@
 #+property: header-args:emacs-lisp+ :tangle yes :results silent :exports code :eval never-export :lexical t
 #+startup: indented
 
-* /ᐠ˶ > . < ˶マ
-
 ** Overview
 
 This is my personal emacs configuration.
